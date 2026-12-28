@@ -1,0 +1,9 @@
+Average_Performance_Score = AVERAGE(FactMonthlyWorkforce[PerformanceScore])
+
+DepartmentPayrollOverTheTotal = DIVIDE([Total_Salary_Paid],CALCULATE([Total_Salary_Paid],REMOVEFILTERS(DimDepartment)),0)
+
+Employee_Headcount = CALCULATE(DISTINCTCOUNT(DimEmployee[EmployeeID]),DimEmployee[EmploymentStatus] = "Active")
+
+Salary_Paid_Previous_Year = CALCULATE([Total_Salary_Paid],SAMEPERIODLASTYEAR(DimDate[Date]))
+
+Total_Salary_Paid = SUM(FactMonthlyWorkforce[SalaryPaid])
